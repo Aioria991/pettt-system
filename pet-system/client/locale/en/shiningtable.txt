@@ -1,0 +1,6 @@
+42001	"D:/ymir work/sword_6/sword_9.mse"
+42011	"D:/ymir work/sword_6/sword_9_b.mse"
+42021	"D:/ymir work/effect/plechito/weapons/wukong/sword_effect.mse"
+42021	"D:/ymir work/effect/plechito/weapons/wukong/sword_glow.mse"
+43021	"D:/ymir work/armor_6/armor_9.mse"
+43022	"D:/ymir work/armor_6/armor_9.mse"

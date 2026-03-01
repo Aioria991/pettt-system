@@ -1,0 +1,151 @@
+## BEGIN ##
+Version: CLIENT
+Date: 21.06.2025
+## UPDATE ##
+Already Present:
+- Status bar at character selection fixed.
+- Comma separator for large numbers in trade (e.g., 9,999,999).
+
+- Clickable inventory buttons: open offline shop, alchemy, and storage.
+- Changed appearance for transparent windows (thinboard).
+- Tab-key to switch group chat.
+- Stack chat remains after warp/relogin and double strings removed.
+- ID, Type, Subtype in tooltip (GMs only).
+- Highlight max bonus tooltip (values can be changed in "root/uitooltip.py - MAX_AFFECT_VALUE = {").
+- Show skill ID on tooltip (for GMs).
+- Colored Refine Info - Red/Green if you have or lack items for upgrade.
+- Refine Item Description - Shows item description on mouse-over in refine window.
+- Drop info for items in refine window (e.g., if Spider Paw is needed -> droppable from small spider, big spider, etc.) / Use "generate_drop_list.py" in "metin2/home/share/locale/english" and move the generated "drop_list.py" to the client's root folder.
+- Visible upgrade percentage -> root/uirefine.py (display overlap issue).
+- Coordinates shown under minimap.
+- Added the ability to use numpad Enter for character selection/creation.
+- Fixed minimap not closing when re-clicking the icon.
+- Save login.
+- Possibility to move items in trade with Ctrl + Click.
+- Berserk effect for warrior: root/playersettingmodule.py - added "pc/warrior/effect/" the file "berserk.mse".
+- Costume window moves together with inventory window.
+- Visual improvement in character window (thousands separated by ".").
+- Renewal buttons in character window.
+- Renewal buttons in guild window.
+- Removed "1 yang" text when exchanging money.
+- Fixed female warrior idle animation during fishing.
+- Add friend button in PM (Python version).
+## END ##
+
+## BEGIN ##
+Version: BINARY
+Date: 21.06.2025
+## UPDATE ##
+- Ability to put chat in standby by holding "LShift" (Userinterface/PythonChat.cpp - PythonChat.h).
+- Removed italic font from GM chat (PythonChat.cpp).
+- Commented out syserr emoticon "ELTimer_GetMSec()".
+- Hide flags on NPCs (InstanceBaseEffect.cpp).
+- Removed level next to the name (InstanceBaseEffect.cpp).
+- Auto-refine (window stays open).
+- Increased mount rotation speed.
+- Support for .png images.
+- Instant Quest text (Userinterface/PythonEventManager.cpp).
+- No collision for mobs/NPCs (GameLib -> ActorInstanceCollisionDetection.cpp).
+- No collision for pets/mounts/shops (disable in locale_inc).
+- Block auto-attack on players: UserInterface/PythonPlayerInput.cpp.
+- Skill Cooldown Fix (magic speed is now considered in skill cooldown calculation and real-time shown) - "UserInterface/PythonSkill.cpp".
+- Ungroup multiple clients on taskbar: EterLib/MSWindow.cpp.
+- Fixed boss fall animation loop while attacked.
+- Hide pet & mount on minimap (to change/add value, edit "UserInterface/InstanceBase.cpp" in "BOOL CInstanceBase::IsPet()" and "BOOL CInstanceBase::IsMount()").
+## END ##
+
+## BEGIN ##
+Version: CLIENT+BINARY
+Date: 21.06.2025
+## UPDATE ##
+- Change keyboard keys.
+- Minimap whitemark changed.
+- Added system option to enable/disable font outline for Lv-Name-Rank in "UserInterface/PythonTextTail.cpp" (change all "SetOutline(true)" to "SetOutline(false)").
+- Emojis in text-line.
+- Chest drop info: use the tool in "root" to change the displayed drop in chests.
+- Official Bonus Page.
+- Item icon hyperlink.
+- Auto-hide windows in game options.
+- Clipping Mask by Mali added.
+- Mouse wheel support on scrollbar (bonus page, whisper, "L" chat).
+- Smooth scroll added to mouse wheel (whisper, "L" chat).
+- Ingame Patchnotes window
+## END ##
+
+## BEGIN ##
+Version: SOURCE
+Date: 21.06.2025
+## UPDATE ##
+- Safebox expanded to 3 pages.
+- Fixed logout time to 3 seconds.
+- Increased base movement speed from 100 to 130 (game/char.cpp).
+- Increased maximum movement speed from 200 to 230 (game/char.cpp).
+- Increased maximum attack speed from 170 to 190 (game/char.cpp).
+- Disabled Item Prism-Glass of Insight (input_main.cpp).
+- Mount like horse in database (mounts can be set via quest, look into source for equipping via seal).
+- Moved syserr warning "TABLE_POSTFIX" to syslog (db/main.cpp).
+- Fixed equipment change with full inventory.
+- Infinite potions.
+- Fixed teleport to map1 if map is not found (game/input_db.cpp).
+- Monsters disappear soon after killing - 2 seconds (change in common/service.h).
+## END ##
+
+## BEGIN ##
+Version: CLIENT+SOURCE
+Date: 21.06.2025
+## UPDATE ##
+- Open safebox from inventory.
+## END ##
+
+## BEGIN ##
+Version: BINARY+SOURCE
+Date: 21.06.2025
+## UPDATE ##
+- Offline PM (5h cache, to change messages edit "game/input_main.cpp").
+- Slowdown bonus now also applies to attack speed (change values in "game/char_skill.cpp" -> "POINT_MOV_SPEED, -50, AFF_SLOW, 10" and "POINT_ATT_SPEED, -40, AFF_SLOW_AS, 10"; the first value is the debuff amount, second (10) is the debuff duration in seconds).
+## END ##
+
+## BEGIN ##
+Version: ALL
+Date: 21.06.2025
+## UPDATE ##
+- Dali Offline Shop:
+- Global chat with flags + GM.
+- Hyperlink chat nickname to PM.
+- 4 inventory pages + belt inventory fix (last 2 slots).
+- Added mounts: Antique Horse, Hell Horse, Shadow Horse, Red Dragon, Wild Mount, Lava Mount. (for attack UserInterface/InstanceBase.cpp - for damage game/pvp.cpp).
+- Weapon Costume (Value3).
+- Added weapon costumes: Red Dragon Set.
+## END ##
+
+## BEGIN ##
+Version: OTHER
+Date: 21.06.2025
+## UPDATE ##
+- Reorganized and updated paths and scripts.
+- Updated Dump Proto for VS22.
+- To remove knockback from bosses -> "GameLib/ActionInstanceBattle.cpp"; search and add the mob value to remove knockback (by default only Beran is included).
+## END ##
+
+## BEGIN ##
+Version: ISSUES
+Date: 21.06.2025
+## UPDATE ##
+Dali Offline Shop:
+- Client crashes if a player tries to buy an item that is no longer available - Solution 1: instead of crashing, send an "error" message stating that the item is no longer available.
+- When closing shop with full inventory, items are dropped on the ground - Solution 1: prevent shop closing if inventory is full - Solution 2: warning popup saying excess items will be dropped - Solution 3: remove possibility to close shop.
+- Strings are not displayed correctly and not all notifications are present (e.g., when withdrawing money from the shop).
+- Cannot remove an item from shop unless at least 3 vertical slots are free.
+- Remove "Sell" button in player shop or allow items to be sold there as well.
+- Add FULL_YANG support in already present code using uGoldType (use files where it's already present).
+- Temporary workaround for selling item stacks, change in uishop.py and uiprivateshopbuilder.py when adding FULL_YANG, search for "## change for FULL_YANG" in both files to fix.
+- When using "renew shop" from another channel, you must press twice for it to take effect (check how many times yang is deducted).
+Mount like horse in database:
+- Add seals that change the horse's vnum in the source.
+- Figure out how to assign bonuses to mounts (see "mitachi system").
+- Fix sequence header 254 error (or remove sequence alert).
+- Change keyboard keys: remove "tab target" from options and add, if needed, to pet window.
+- When trying to trade after opening the warehouse, the message "impossible to trade" appears twice.
+- Red Dragon Set: fix inconsistencies of weapons/classes and inventory slot usage.
+- "Cannot find item by 0" when trying to open many chests quickly (tested with Death Chest).
+## END ##
